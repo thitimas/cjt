@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What’s Missing? · York College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #FFFFFF;
+    --band: #F2F2F2;
+    --ink: #222222;
+    --muted: #5C5C5C;
+    --rule: #DADADA;
+    --red: #B5121B;
+    --red-ink: #FFFFFF;
+    --link: #0B4F9C;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #1A1C20;
+      --band: #24272D;
+      --ink: #EDEDED;
+      --muted: #B3B3B3;
+      --rule: #3A3E46;
+      --red: #C62A32;
+      --red-ink: #FFFFFF;
+      --link: #8DB8F0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --page: #1A1C20;
+    --band: #24272D;
+    --ink: #EDEDED;
+    --muted: #B3B3B3;
+    --rule: #3A3E46;
+    --red: #C62A32;
+    --red-ink: #FFFFFF;
+    --link: #8DB8F0;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--red);
+    z-index: 10;
+  }
+  .inner { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  .bar { background: var(--red); color: var(--red-ink); }
+  .bar .inner { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+  .bar strong { font-size: 1.35rem; letter-spacing: 0.01em; }
+  .bar span { font-size: 0.95rem; opacity: 0.92; }
+
+  header.intro { border-bottom: 1px solid var(--rule); }
+  header.intro .inner { padding-top: 2rem; padding-bottom: 1.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; margin: 0; font-weight: 700; }
+  .from { margin: 0.6rem 0 0; color: var(--muted); max-width: 42rem; }
+  nav.jump { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+  nav.jump a { font-weight: 600; }
+
+  section .inner { padding-top: 2rem; padding-bottom: 2rem; }
+  section + section { border-top: 1px solid var(--rule); }
+  h2 { font-size: 1.6rem; margin: 0 0 0.6rem; font-weight: 700; }
+  h3 { font-size: 1.05rem; margin: 0 0 0.75rem; font-weight: 700; color: var(--muted); }
+  p { margin: 0 0 0.75rem; max-width: 42rem; }
+
+  .demo-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media (min-width: 46rem) { .demo-grid { grid-template-columns: 3fr 2fr; align-items: start; } }
+  ol.steps { margin: 0.25rem 0 0; padding-left: 1.3rem; }
+  ol.steps li { margin: 0.35rem 0; }
+  .aside { background: var(--band); padding: 1.1rem 1.2rem; }
+  .aside p { margin: 0 0 0.9rem; }
+  .aside p:last-child { margin-bottom: 0; }
+
+  .button {
+    display: inline-block;
+    background: var(--red);
+    color: var(--red-ink);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 3px;
+    min-height: 44px;
+  }
+  .button:hover { background: #8F0E15; }
+  .button[aria-disabled="true"] { background: transparent; color: var(--muted); border: 1px solid var(--rule); font-weight: 600; }
+
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+  .people { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 1rem; }
+  @media (min-width: 46rem) { .people { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .people ul { list-style: none; margin: 0; padding: 0; }
+  .people li { margin: 0 0 1rem; }
+  .people .name { font-weight: 700; display: block; }
+  .people .lead .name { font-size: 1.2rem; }
+  .people .role { display: block; color: var(--muted); font-size: 0.97rem; }
+  .people .links { display: block; font-size: 0.97rem; }
+  .people .pending { color: var(--muted); }
+  .people .group + .group { margin-top: 1.5rem; }
+  @media (min-width: 46rem) { .people .it { border-left: 1px solid var(--rule); padding-left: 3rem; } }
+
+  footer { background: var(--band); color: var(--muted); font-size: 0.92rem; }
+  footer .inner { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+  footer p { margin: 0; max-width: none; }
+</style>
+</head>
+<body>
+<div class="bar"><div class="inner"><strong>York College</strong><span>The City University of New York</span></div></div>
+
+<header class="intro"><div class="inner">
+  <h1>What’s Missing? Using AI to Connect Career Goals, Advising Notes and the Degree Map</h1>
+  <p class="from">Thanks for joining our CUNY IT Conference session. Explore the Career Journey Tracker demo, tell us what you think, and get in touch if you’d like to work with us.</p>
+  <nav class="jump" aria-label="On this page">
+    <a href="#demo">Try the demo</a>
+    <a href="#feedback">Give feedback</a>
+    <a href="#contact">Contact us</a>
+  </nav>
+</div></header>
+
+<main>
+  <section id="demo" aria-labelledby="demo-title"><div class="inner">
+    <h2 id="demo-title">Try the demo</h2>
+    <div class="demo-grid">
+      <div>
+        <p>The Career Journey Tracker helps advisors see where each student stands on their career goals, advising and the career-infused Degree Map, and what to raise in the next meeting.</p>
+        <ol class="steps">
+          <li>Open the demo in your browser. No sign-in is needed. A laptop or tablet shows the screens best.</li>
+          <li>Click through the screens to see what an advisor sees before and during a meeting.</li>
+        </ol>
+      </div>
+      <div class="aside">
+        <p><a class="button" data-link="demo" href="#">Open the demo</a></p>
+        <p>The demo is a static preview with fictional students. It isn’t connected to Navigate or any York system, and nothing you click is saved.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="feedback" aria-labelledby="feedback-title"><div class="inner">
+    <h2 id="feedback-title">Give feedback</h2>
+    <p>The form takes about three minutes. We’d especially like to know what was confusing, and what would help on your campus.</p>
+    <p><a class="button" data-link="feedback" href="#">Open the feedback form</a></p>
+  </div></section>
+
+  <section id="contact" aria-labelledby="contact-title"><div class="inner">
+    <h2 id="contact-title">Contact us</h2>
+    <p>Interested in piloting the tracker or collaborating with us? Find us after the session, or email the faculty lead.</p>
+    <div class="people">
+      <div class="team-side">
+        <div class="group lead">
+          <h3>Faculty lead</h3>
+          <ul>
+            <li>
+              <span class="name">Dr. Thitima Srivatanakul</span>
+              <span class="role">Associate Professor, Mathematics &amp; Computer Science</span>
+              <span class="links"><a href="mailto:tsrivatanakul@york.cuny.edu">tsrivatanakul@york.cuny.edu</a></span>
+              <span class="links" data-linkedin="Thitima Srivatanakul"></span>
+            </li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Student developers</h3>
+          <ul data-people="students"></ul>
+        </div>
+      </div>
+      <div class="it">
+        <div class="group">
+          <h3>York College IT, Web Services</h3>
+          <ul data-people="it"></ul>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="inner">
+  <p>This work is supported by the CUNY Tech Futures initiative, funded by the NYC Office of Talent and Workforce Development (NYC Talent) through the NYC Tech Talent Pipeline.</p>
+</div></footer>
+
+<script>
+  // Fill these in when ready. Empty values show as "coming soon".
+  const LINKS = { demo: "https://thitimas.github.io/cjt/demo/", feedback: "https://forms.cloud.microsoft/r/bsyNgkF6Yd" };
+  const LINKEDIN = {
+    "Thitima Srivatanakul": "https://www.linkedin.com/in/thitima-srivatanakul/",
+    "Zihao Chen": "https://www.linkedin.com/in/chenzihao/",
+    "Alberto Santana": "https://www.linkedin.com/in/albertosantana077/"
+  };
+  const PEOPLE = {
+    students: [
+      { name: "Zihao Chen", role: "Computer Science" },
+      { name: "Alberto Santana", role: "Computer Science" }
+    ],
+    it: [
+      { name: "Rafael Nunez", role: "Director of Web and Business Intelligence", directory: "https://www.york.cuny.edu/directory/rnunez" },
+      { name: "Eric Tyrer", role: "DevOps", directory: "https://www.york.cuny.edu/directory/etyrer" },
+      { name: "Hector Dominguez", role: "Business Intelligence Developer", directory: "https://www.york.cuny.edu/directory/hdominguez" }
+    ]
+  };
+
+  const isLink = (u) => typeof u === "string" && u.startsWith("https://");
+
+  function linkedinNode(name) {
+    const url = LINKEDIN[name];
+    if (isLink(url)) {
+      const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "LinkedIn";
+      return a;
+    }
+    const s = document.createElement("span");
+    s.className = "pending";
+    s.textContent = "LinkedIn coming soon";
+    return s;
+  }
+
+  function profileNode(p) {
+    if (isLink(p.directory)) {
+      const a = document.createElement("a");
+      a.href = p.directory; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "York College directory";
+      return a;
+    }
+    return linkedinNode(p.name);
+  }
+
+  document.querySelectorAll("[data-link]").forEach((a) => {
+    const url = LINKS[a.dataset.link];
+    if (isLink(url)) {
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      a.textContent += " (link coming soon)";
+    }
+  });
+
+  document.querySelectorAll("[data-linkedin]").forEach((el) => el.appendChild(linkedinNode(el.dataset.linkedin)));
+
+  document.querySelectorAll("[data-people]").forEach((ul) => {
+    PEOPLE[ul.dataset.people].forEach((p) => {
+      const li = document.createElement("li");
+      const n = document.createElement("span"); n.className = "name"; n.textContent = p.name;
+      const r = document.createElement("span"); r.className = "role"; r.textContent = p.role;
+      const l = document.createElement("span"); l.className = "links"; l.appendChild(profileNode(p));
+      li.append(n, r, l);
+      ul.appendChild(li);
+    });
+  });
+</script>
+</body>
+</html>
