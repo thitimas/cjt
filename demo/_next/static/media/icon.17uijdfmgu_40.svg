@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 310 400 400">
+  <!--
+    Browser-tab icon: the slanted bar and arrow from public/brand/cjt-logo.svg
+    (shapes copied unchanged), white and CUNY Taxi on CUNY Blue. "CJT" itself
+    is unreadable at 16px, so it is left out.
+  -->
+  <rect x="54" y="310" width="400" height="400" rx="84" fill="#0033A1" />
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M 243 397 L 240 399 L 102 536 L 102 538 L 101 539 L 102 625 L 103 625 L 181 547 L 182 547 L 182 546 L 184 545 L 184 544 L 186 543 L 186 542 L 188 541 L 188 540 L 190 539 L 192 536 L 194 535 L 194 534 L 196 533 L 196 532 L 198 531 L 198 530 L 200 529 L 200 528 L 202 527 L 287 442 L 284 437 L 283 437 L 282 435 Z" />
+  <path fill="#FFB71B" fill-rule="evenodd" d="M 408 396 L 307 397 L 336 427 L 336 429 L 196 569 L 238 612 L 241 613 L 378 473 L 381 472 L 408 498 Z" />
+</svg>
